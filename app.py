@@ -17,9 +17,10 @@ with open("fake_news_model.pkl", "rb") as file:
 with open("tfidf_vectorizer.pkl", "rb") as file:
     vectorizer = pickle.load(file)
 
-# ---------------- Load Dataset ----------------
-fake_df = pd.read_csv("data/Fake.csv")
-true_df = pd.read_csv("data/True.csv")
+
+# Dataset statistics
+fake_count = 23481
+real_count = 21417
 
 # ---------------- Sidebar ----------------
 st.sidebar.title("📚 About Project")
@@ -65,9 +66,6 @@ st.divider()
 
 # ---------------- Dataset Distribution ----------------
 st.subheader("📊 Dataset Distribution")
-
-fake_count = len(fake_df)
-real_count = len(true_df)
 
 fig, ax = plt.subplots(figsize=(6, 4))
 
